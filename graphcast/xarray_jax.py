@@ -107,6 +107,7 @@ import jax.numpy as jnp
 import numpy as np
 import tree
 import xarray
+from jax import core
 
 
 # Types which we wrap with JaxArrayWrapper to allow creating xarray datatypes
@@ -115,7 +116,7 @@ import xarray
 # leaves of pytrees, in order to ensure we can still use xarray datatypes as
 # internal pytree nodes in these cases.
 _WRAPPED_TYPES = (
-    jax.Array, jax.ShapeDtypeStruct, jax.stages.ArgInfo, jax.stages.OutInfo)
+    jax.Array, jax.ShapeDtypeStruct, jax.stages.ArgInfo, core.ShapedArray)
 
 
 def Variable(dims, data, **kwargs) -> xarray.Variable:  # pylint:disable=invalid-name
